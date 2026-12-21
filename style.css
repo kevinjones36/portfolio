@@ -1,35 +1,50 @@
 @charset "utf-8";
 
 /* =========================================================
-   Kevin A. Jones — portfolio styles
-   Brand colors carried over from the original course site:
-   navy #00004c, white, orangered accent.
+   Kevin A. Jones: portfolio styles
+   Built on the ideas in my original course stylesheet
+   (personal.css): the page as a panel on a navy backdrop,
+   solid block navigation that inverts on hover, shadowed
+   headings, double rules, Roman numerals, and a heavy
+   navy footer bar.
    ========================================================= */
 
 :root {
     --navy: #00004c;
-    --navy-light: #1a1a6e;
-    --accent: #ff4500;          /* orangered */
-    --ink: #1c1c2e;
-    --muted: #5a5a72;
-    --bg: #f5f6fa;
-    --card: #ffffff;
-    --border: #dcdde6;
-    --radius: 10px;
-    --max: 1100px;
+    --accent: orangered;
+    --text: #1d1d2b;
+    --muted: #55556a;
+    --rule: #c9c9d6;
+    --paper: #ffffff;
+    --tint: #f3f3f8;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Verdana, Geneva, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* ---------- The backdrop and the page panel ---------- */
+
+html {
+    background-color: var(--navy);
+    /* Optional: bring back the photo backdrop from the course site.
+       Add background.jpg to the repo (compress it to ~300 KB first),
+       then uncomment these lines.
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center; */
+}
 
 body {
-    margin: 0;
-    font-family: Verdana, Geneva, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--ink);
-    background: var(--bg);
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 img { max-width: 100%; display: block; }
@@ -37,62 +52,55 @@ img { max-width: 100%; display: block; }
 a { color: var(--navy); }
 a:hover { color: var(--accent); }
 
-.container {
-    width: 90%;
-    max-width: var(--max);
-    margin: 0 auto;
-}
+.container { padding: 0 48px; }
 
-.skip-link {
-    position: absolute;
-    left: -9999px;
-}
+.skip-link { position: absolute; left: -9999px; }
 .skip-link:focus {
-    left: 1rem;
-    top: 1rem;
-    background: #fff;
+    left: 1rem; top: 1rem;
+    background: var(--paper);
     padding: .5rem 1rem;
     z-index: 100;
 }
 
-/* ---------- Header & navigation ---------- */
+/* ---------- Header ---------- */
 
 .site-header {
     background: var(--navy);
+    text-align: center;
+    padding: 20px;
 }
 
 .site-header .logo {
-    display: block;
-    max-width: 900px;
-    margin: 0 auto;
+    display: inline-block;
+    max-width: 320px;
 }
 
-.site-header .logo img {
-    width: 100%;
-    height: auto;
-}
+.site-header .logo img { width: 100%; height: auto; }
+
+/* ---------- Block navigation (from the course site) ---------- */
 
 .site-nav {
     background: var(--navy);
-    border-top: 1px solid rgba(255, 255, 255, .15);
+    border-top: 3px double rgba(255, 255, 255, .6);
 }
 
 .site-nav ul {
     list-style: none;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
-    max-width: var(--max);
     display: flex;
-    justify-content: center;
 }
+
+.site-nav li { flex: 1; }
 
 .site-nav a {
     display: block;
-    padding: .9rem 1.4rem;
+    text-align: center;
+    line-height: 2.8em;
     color: #fff;
     text-decoration: none;
     font-weight: bold;
-    letter-spacing: .03em;
+    letter-spacing: .02em;
 }
 
 .site-nav a:hover,
@@ -102,154 +110,199 @@ a:hover { color: var(--accent); }
 }
 
 .site-nav a[aria-current="page"] {
-    box-shadow: inset 0 -4px 0 var(--accent);
+    background: #fff;
+    color: var(--navy);
 }
 
 /* ---------- Typography ---------- */
 
 h1, h2, h3 {
+    font-family: var(--serif);
     color: var(--navy);
-    line-height: 1.25;
+    font-weight: bold;
+    line-height: 1.2;
 }
 
-h1 { font-size: 2rem; margin: 0 0 .75rem; }
-h2 { font-size: 1.45rem; margin: 2.5rem 0 1rem; }
-h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+/* The course site's shadowed headings, made crisp instead of blurry */
+h1, h2 { text-shadow: 2px 2px 0 rgba(0, 0, 76, .12); }
+
+h1 { font-size: 2.1rem; margin: 0 0 1rem; }
+
+h2 {
+    font-size: 1.5rem;
+    margin: 3rem 0 1.25rem;
+    padding-bottom: .4rem;
+    border-bottom: 3px double var(--navy);
+}
+
+h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
 
 .lead {
+    font-family: var(--serif);
     font-size: 1.15rem;
+    font-style: italic;
     color: var(--muted);
-    max-width: 60ch;
+    max-width: 62ch;
 }
 
-main { padding: 2.5rem 0 3rem; }
+main { padding: 2.5rem 0 3.5rem; }
 
-/* ---------- Hero (home page) ---------- */
+/* ---------- Opening statement (home page) ---------- */
 
 .hero {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    color: #fff;
-    padding: 3.5rem 0;
+    padding: 3.5rem 0 3rem;
 }
 
-.hero h1 { color: #fff; font-size: 2.3rem; }
-.hero .lead { color: #d6d6f0; }
+.hero .container {
+    border-left: 6px solid var(--navy);
+    margin-left: 48px;
+    padding-left: 28px;
+}
 
 .hero .tagline {
-    text-transform: uppercase;
-    letter-spacing: .15em;
-    font-size: .8rem;
-    color: #ffb199;
-    margin: 0 0 .75rem;
+    font-size: .95rem;
+    color: var(--muted);
+    margin: 0 0 .5rem;
+    font-variant: small-caps;
+    letter-spacing: .06em;
 }
 
-/* ---------- Buttons ---------- */
+.hero h1 {
+    font-size: 2.4rem;
+    max-width: 22ch;
+}
+
+main h2:first-child { margin-top: 0; }
+
+/* ---------- Buttons: square navy blocks like the nav ---------- */
 
 .btn {
     display: inline-block;
-    padding: .7rem 1.4rem;
-    border-radius: 6px;
+    padding: .6rem 1.3rem;
+    margin: .75rem .5rem 0 0;
     font-weight: bold;
     text-decoration: none;
-    border: 2px solid transparent;
-    margin: .5rem .5rem 0 0;
+    border: 2px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
 }
 
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: #fff; color: var(--accent); }
+.btn:hover,
+.btn:focus {
+    background: #fff;
+    color: var(--accent);
+}
 
-.btn-outline { border-color: #fff; color: #fff; }
-.btn-outline:hover { background: #fff; color: var(--navy); }
+.btn-outline {
+    background: #fff;
+    color: var(--navy);
+}
 
-.btn-navy { background: var(--navy); color: #fff; }
-.btn-navy:hover { background: var(--accent); color: #fff; }
-
-/* ---------- Project cards ---------- */
+/* ---------- Project index (home page and coursework) ---------- */
 
 .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
+    counter-reset: project;
+    border-top: 1px solid var(--rule);
 }
 
 .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
+    position: relative;
+    padding: 1.5rem 0 1.5rem 4.5rem;
+    border-bottom: 1px solid var(--rule);
 }
+
+/* Roman numerals, as in the course site's education list */
+.card-grid.featured .card::before {
+    counter-increment: project;
+    content: counter(project, upper-roman) ".";
+    position: absolute;
+    left: 0;
+    top: 1.35rem;
+    width: 3.5rem;
+    text-align: right;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--navy);
+}
+
+.card-grid:not(.featured) .card { padding-left: 0; }
+
+.card h3 { font-size: 1.3rem; }
 
 .card .status {
-    font-size: .75rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: var(--accent);
-    margin-bottom: .5rem;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: .95rem;
+    margin-bottom: .2rem;
 }
 
-.card p { margin: 0 0 1rem; }
+.card p { margin: .3rem 0 .6rem; max-width: 70ch; }
 
-.card .more { margin-top: auto; font-weight: bold; }
+.card .more {
+    font-weight: bold;
+    font-size: .9rem;
+}
 
+/* Tech lists as plain text with separators */
 .tags {
     list-style: none;
     padding: 0;
-    margin: 0 0 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
+    margin: 0 0 .6rem;
+    font-size: .9rem;
+    color: var(--muted);
+    font-variant: small-caps;
+    letter-spacing: .04em;
 }
 
-.tags li {
-    background: #e9e9f5;
-    color: var(--navy);
-    font-size: .75rem;
-    padding: .2rem .6rem;
-    border-radius: 999px;
+.tags li { display: inline; }
+.tags li + li::before {
+    content: " / ";
+    color: #9a9ab0;
 }
 
-/* ---------- Project detail sections (projects page) ---------- */
+/* ---------- Case studies (projects page) ---------- */
 
 .project {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2rem;
-    margin-bottom: 2rem;
+    margin: 0 0 3.5rem;
     scroll-margin-top: 1rem;
 }
 
-.project h2 { margin-top: 0; }
+.project h2 { margin-top: 3rem; }
 
 .project .meta {
+    font-family: var(--serif);
+    font-style: italic;
     color: var(--muted);
-    font-size: .9rem;
-    margin: -.5rem 0 1.25rem;
+    margin: -.75rem 0 .5rem;
 }
 
 .project-body {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 3fr 2fr;
+    gap: 2.5rem;
+    margin-top: 1rem;
 }
 
-.project h3 { margin-top: 1.25rem; }
+.project h3 {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+}
+
 .project ul { padding-left: 1.2rem; }
+.project li { margin-bottom: .3rem; }
 
 .shot {
-    background: repeating-linear-gradient(45deg, #ececf4, #ececf4 12px, #f5f5fa 12px, #f5f5fa 24px);
-    border: 2px dashed var(--border);
-    border-radius: var(--radius);
-    min-height: 200px;
+    min-height: 220px;
+    border: 6px double var(--rule);
+    background: var(--tint);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: var(--muted);
-    font-size: .85rem;
+    font-family: var(--serif);
+    font-style: italic;
     padding: 1rem;
 }
 
@@ -257,119 +310,144 @@ main { padding: 2.5rem 0 3rem; }
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 2.5rem;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
     align-items: start;
 }
 
 .headshot {
-    border-radius: var(--radius);
-    box-shadow: 0 8px 24px rgba(0, 0, 76, .18);
+    width: 100%;
+    height: auto;
+    border: 6px double var(--navy);
+    padding: 4px;
+    background: #fff;
 }
 
+/* Education: a Roman-numeral list like the original */
 .timeline {
+    counter-reset: school;
     list-style: none;
     padding: 0;
     margin: 0;
-    border-left: 3px solid var(--navy);
+    border-top: 1px solid var(--rule);
 }
 
 .timeline li {
+    counter-increment: school;
     position: relative;
-    padding: 0 0 1.25rem 1.5rem;
+    padding: .6rem 0 .6rem 3.5rem;
+    border-bottom: 1px solid var(--rule);
 }
 
 .timeline li::before {
-    content: "";
+    content: counter(school, upper-roman) ".";
     position: absolute;
-    left: -9px;
-    top: .35rem;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: #fff;
-    border: 3px solid var(--navy);
+    left: 0;
+    width: 2.6rem;
+    text-align: right;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--navy);
 }
 
-.timeline li.current::before { background: var(--accent); border-color: var(--accent); }
-
-.timeline strong { color: var(--navy); }
-.timeline .when { display: block; color: var(--muted); font-size: .9rem; }
-
-.skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1rem;
+.timeline .when {
+    display: block;
+    color: var(--muted);
+    font-size: .9rem;
 }
+
+.timeline li.current strong::after {
+    content: " (current)";
+    font-weight: normal;
+    font-style: italic;
+    font-family: var(--serif);
+    color: var(--accent);
+}
+
+/* Skills as a two-column definition-style table */
+.skills { border-top: 1px solid var(--rule); }
 
 .skills div {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--rule);
 }
 
-.skills h3 { font-size: 1rem; }
-.skills p { margin: 0; font-size: .9rem; color: var(--muted); }
+.skills h3 { font-size: 1rem; margin: 0; }
+.skills p { margin: 0; }
 
 /* ---------- Contact page ---------- */
 
-.contact-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2rem;
-    max-width: 640px;
-}
+.contact-box { max-width: 680px; }
 
 .contact-list {
     list-style: none;
     padding: 0;
-    margin: 1.5rem 0 0;
+    margin: 2rem 0 0;
+    border-top: 3px double var(--navy);
 }
 
 .contact-list li {
-    padding: .75rem 0;
-    border-top: 1px solid var(--border);
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--rule);
 }
 
 .contact-list span {
     display: inline-block;
-    width: 6.5rem;
+    width: 7rem;
+    font-family: var(--serif);
     font-weight: bold;
     color: var(--navy);
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: the heavy navy bar from the course site ---------- */
 
 .site-footer {
     background: var(--navy);
     color: #fff;
     text-align: center;
-    padding: 1.5rem 0;
-    font-size: .9rem;
+    font-weight: bold;
+    font-size: .9em;
+    line-height: 2.4em;
+    padding: 14px 0;
+    border-top: 3px double rgba(255, 255, 255, .6);
 }
 
+.site-footer p { margin: 0; }
 .site-footer a { color: #fff; }
 .site-footer a:hover { color: var(--accent); }
-.site-footer p { margin: .25rem 0; }
 
 /* ---------- Tablets and phones ---------- */
 
-@media (max-width: 768px) {
-    h1, .hero h1 { font-size: 1.7rem; }
+@media only screen and (max-width: 768px) {
+    body { width: 100%; }
+
+    .container { padding: 0 20px; }
 
     .site-nav ul { flex-wrap: wrap; }
-    .site-nav li { flex: 1 1 50%; text-align: center; }
-    .site-nav a { padding: .8rem .5rem; }
+    .site-nav li { flex: 1 1 50%; }
+    .site-nav a { border-bottom: 1px solid rgba(255, 255, 255, .2); }
 
-    .hero { padding: 2.5rem 0; }
+    h1, .hero h1 { font-size: 1.75rem; }
 
-    .project { padding: 1.5rem; }
+    .hero { padding: 2.5rem 0 2rem; }
+    .hero .container { margin-left: 20px; padding-left: 18px; }
+
+    .card { padding-left: 3rem; }
+    .card-grid.featured .card::before { width: 2.3rem; font-size: 1.3rem; }
+
     .project-body,
     .about-grid { grid-template-columns: 1fr; }
 
-    .headshot { max-width: 280px; margin: 0 auto; }
+    .headshot { max-width: 260px; }
+
+    .skills div { grid-template-columns: 1fr; gap: .1rem; }
 
     .contact-list span { display: block; width: auto; }
 }
+
+/* ---------- Small fixes ---------- */
+.project .tags { padding-left: 0; }
+.shot { align-self: start; min-height: 0; aspect-ratio: 4 / 3; }
