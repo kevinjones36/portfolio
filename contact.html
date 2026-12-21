@@ -5,46 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact | Kevin A. Jones</title>
     <meta name="description" content="Get in touch with Kevin A. Jones.">
+    <meta name="theme-color" content="#06071c">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <a class="logo" href="index.html"><img src="logo.png" alt="Kevin Jones"></a>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="logo.png" alt="Kevin Jones" width="403" height="200"></a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <nav class="site-nav" aria-label="Main">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html" aria-current="page">Contact</a></li>
-        </ul>
-    </nav>
 
     <main id="main">
-        <div class="container">
-            <h1>Contact</h1>
-            <div class="contact-box">
-                <p class="lead">I'm open to internships, freelance projects and collaboration. The best way to reach me is by email.</p>
-                <a class="btn btn-navy" href="mailto:kevin@kevinajones.dev">Email me</a>
-                <!-- TODO: add a LinkedIn line if you have a profile. -->
-                <ul class="contact-list">
-                    <li><span>Email</span> <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a></li>
-                    <li><span>GitHub</span> <a href="https://github.com/kevinjones36">github.com/kevinjones36</a></li>
-                    <li><span>Location</span> Kentucky, USA</li>
-                </ul>
+        <section class="band">
+            <div class="container contact-grid">
+                <div>
+                    <p class="label">Contact</p>
+                    <h1>Let's talk</h1>
+                    <p class="lead">I'm open to developer roles, internships and freelance projects. Email is the best way to reach me, and I usually reply within a day or two.</p>
+                    <a class="btn" href="mailto:kevin@kevinajones.dev">Email me</a>
+                </div>
+                <div class="contact-panel frame">
+                    <!-- TODO: add a LinkedIn row if you have a profile. -->
+                    <div class="rows">
+                        <div><span class="k">Email</span><a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a></div>
+                        <div><span class="k">GitHub</span><a href="https://github.com/kevinjones36">github.com/kevinjones36</a></div>
+                        <div><span class="k">Résumé</span><a href="resume.pdf">Download PDF</a></div>
+                        <div><span class="k">Location</span><span>Kentucky, USA</span></div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Kevin A. Jones</p>
-            <p>
-                <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a> &middot;
+            <span>&copy; 2026 Kevin A. Jones</span>
+            <span>
+                <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a>
                 <a href="https://github.com/kevinjones36">GitHub</a>
-            </p>
+                <a href="resume.pdf">Résumé</a>
+            </span>
         </div>
     </footer>
 </body>

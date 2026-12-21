@@ -5,159 +5,190 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projects | Kevin A. Jones</title>
     <meta name="description" content="Case studies of software projects built by Kevin A. Jones.">
+    <meta name="theme-color" content="#06071c">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <a class="logo" href="index.html"><img src="logo.png" alt="Kevin Jones"></a>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="logo.png" alt="Kevin Jones" width="403" height="200"></a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <nav class="site-nav" aria-label="Main">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html" aria-current="page">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
 
     <main id="main">
-        <div class="container">
-            <h1>Projects</h1>
-            <p class="lead">
-                A closer look at what I've built: the problem, the decisions behind the build,
-                and the technology used. Some projects serve real organizations, so screenshots
-                use sample data and source code is available on request.
-            </p>
-
-            <!-- ===================================================== -->
-            <!-- TODO: once Healing4Heroes gives written permission,   -->
-            <!-- replace "a veterans' service dog nonprofit" with      -->
-            <!-- their name and consider adding a short quote.          -->
-            <!-- ===================================================== -->
-            <section class="project" id="training-log">
-                <h2>Service Dog Training Log</h2>
-                <p class="meta">Sole developer &middot; Built for a veterans' service dog nonprofit</p>
-                <ul class="tags">
-                    <li>React</li><li>Vite</li><li>Progressive Web App</li><li>Service Workers</li><li>Supabase</li><li>SheetJS</li>
-                </ul>
-                <div class="project-body">
-                    <div>
-                        <h3>The problem</h3>
-                        <p>Trainers recorded every session on paper logs, which were slow to fill out, easy to lose, and tedious to total up for reporting.</p>
-                        <h3>What I built</h3>
-                        <ul>
-                            <li>An installable web app that works fully offline, so trainers can log sessions anywhere</li>
-                            <li>Military-time entry with automatic elapsed-time calculation</li>
-                            <li>Cross-device sync through Supabase using a simple sync code, with no user accounts to manage</li>
-                            <li>One-click Excel export that reproduces the organization's existing two-tab log format, including merged cells, live formulas and cross-sheet totals</li>
-                        </ul>
-                        <h3>Key decisions</h3>
-                        <p>I chose a sync-code model over user accounts to keep the app simple for non-technical trainers. When the standard npm package for spreadsheet export had known vulnerabilities, I switched to the vendor's patched build.</p>
-                        <h3>What's next</h3>
-                        <p>A centralized PHP and MySQL backend with participant and admin roles, server-side export, and an append-only audit history.</p>
-                    </div>
-                    <div class="shot">Screenshot coming soon<br>(sample data)</div>
-                </div>
-            </section>
-
-            <!-- TODO: replace with the organization's name only if they approve. -->
-            <section class="project" id="membership">
-                <h2>Membership &amp; Finance System</h2>
-                <p class="meta">Sole developer &middot; Built for a regional fraternal organization</p>
-                <ul class="tags">
-                    <li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li>
-                </ul>
-                <div class="project-body">
-                    <div>
-                        <h3>The problem</h3>
-                        <p>An organization made up of three affiliated bodies and more than 100 local chapters tracked members, dues and degrees across scattered records and paper reports.</p>
-                        <h3>What I built</h3>
-                        <ul>
-                            <li>Member rosters with dual-membership linking across all three bodies</li>
-                            <li>Automatic annual dues generation with body-specific rates and exemption rules</li>
-                            <li>Role-based access with six roles, from local secretaries to read-only state-level oversight</li>
-                            <li>Per-body financials, payment recording, degree tracking and meeting records</li>
-                            <li>Generated annual activity reports, plus a database trigger that records every member status change</li>
-                        </ul>
-                        <h3>Key decisions</h3>
-                        <p>The project grew from a browser-only prototype into a planned full-stack system with a written spec, database schema, API design and six-phase roadmap. I reconciled historical records against the organization's official PDF reports before migration.</p>
-                    </div>
-                    <div class="shot">Screenshot coming soon<br>(sample data)</div>
-                </div>
-            </section>
-
-            <section class="project" id="dm-rag">
-                <h2>DM Lore Assistant</h2>
-                <p class="meta">Sole developer &middot; Personal project, proof of concept</p>
-                <ul class="tags">
-                    <li>Python</li><li>Retrieval-Augmented Generation</li><li>LLMs</li><li>Supabase</li>
-                </ul>
-                <div class="project-body">
-                    <div>
-                        <h3>The problem</h3>
-                        <p>Game masters running long tabletop campaigns accumulate huge amounts of notes and world lore, and finding a detail in the middle of a session is slow.</p>
-                        <h3>What I built</h3>
-                        <ul>
-                            <li>A retrieval-augmented generation (RAG) pipeline that indexes campaign notes and reference material</li>
-                            <li>Natural-language questions answered from the indexed material, so answers stay grounded in the campaign rather than invented</li>
-                            <li>A proof-of-concept user interface for asking questions during play</li>
-                        </ul>
-                        <h3>Key decisions</h3>
-                        <p>I limited the knowledge base to official sources and the game master's own notes, avoiding unofficial wikis, so answers stay consistent with canon.</p>
-                    </div>
-                    <div class="shot">Demo video coming soon</div>
-                </div>
-            </section>
-
-            <!-- TODO: add the CurseForge / Wago link once the addon is published. -->
-            <section class="project" id="aramil">
-                <h2>Aramil Companion</h2>
-                <p class="meta">Sole developer &middot; Personal project</p>
-                <ul class="tags">
-                    <li>Tauri</li><li>Rust</li><li>React</li><li>Lua</li><li>Supabase</li><li>Tavily API</li>
-                </ul>
-                <div class="project-body">
-                    <div>
-                        <h3>The problem</h3>
-                        <p>Players of an online role-playing game juggle guides, spreadsheets and websites to plan their character's progression.</p>
-                        <h3>What I built</h3>
-                        <ul>
-                            <li>An in-game Lua addon that records character progress</li>
-                            <li>A cross-platform desktop app (macOS and Windows) built with Tauri, Rust and React</li>
-                            <li>An AI advisor that answers from a list of approved sources first and clearly labels anything drawn from the wider web</li>
-                            <li>Automated release builds through GitHub, with in-app auto-updates</li>
-                        </ul>
-                        <h3>Key decisions</h3>
-                        <p>The app gives recommendations but never automates gameplay. I also designed the advisor to re-check guides only when a game update changes them, which keeps paid API usage low.</p>
-                    </div>
-                    <div class="shot">Screenshot coming soon</div>
-                </div>
-            </section>
-
-            <h2>Coursework</h2>
-            <div class="card-grid">
-                <article class="card">
-                    <h3>Web Programming</h3>
-                    <p>HTML, CSS, JavaScript, PHP and MySQL projects, including form processing, data conversion tools and a credit card payoff calculator.</p>
-                    <a class="more" href="https://kjones5915.ksshosting.com/">View coursework &rarr;</a>
-                </article>
-                <article class="card">
-                    <h3>Mobile Development</h3>
-                    <p>Cross-platform mobile apps built with .NET MAUI and C#, including secure on-device storage.</p>
-                </article>
+        <section class="band">
+            <div class="container">
+                <p class="label">Projects</p>
+                <h1>Selected work</h1>
+                <p class="lead">
+                    Select a project to expand the full case study: the problem, what I built, and the
+                    decisions behind it. Some projects serve real organizations, so screenshots use
+                    sample data and source code is available on request.
+                </p>
             </div>
-        </div>
+        </section>
+
+        <section class="band band-raised">
+            <div class="container">
+                <div class="card-grid">
+
+                    <!-- TODO: name the organization only if they approve. -->
+                    <details class="card frame" id="membership">
+                        <summary>
+                            <span class="status">In development</span>
+                            <h3>Membership &amp; Finance System</h3>
+                            <p>A full-stack membership, dues and reporting platform for a fraternal organization with more than 100 local bodies.</p>
+                            <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li></ul>
+                            <span class="toggle"><span class="more">Case study</span><span class="less">Close</span></span>
+                        </summary>
+                        <div class="detail">
+                            <div>
+                                <h4>The problem</h4>
+                                <p>An organization made up of three affiliated bodies and more than 100 local chapters tracked members, dues and degrees across scattered records and paper reports.</p>
+                                <h4>What I built</h4>
+                                <ul>
+                                    <li>Member rosters with dual-membership linking across all three bodies</li>
+                                    <li>Automatic annual dues generation with body-specific rates and exemption rules</li>
+                                    <li>Role-based access with six roles, from local secretaries to read-only state-level oversight</li>
+                                    <li>Per-body financials, payment recording, degree tracking and meeting records</li>
+                                    <li>Generated annual activity reports, plus a database trigger that records every member status change</li>
+                                </ul>
+                                <h4>Key decisions</h4>
+                                <p>The project grew from a browser-only prototype into a full-stack system with a written spec, database schema, API design and six-phase roadmap. I reconciled historical records against the organization's official PDF reports before migration.</p>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon (sample data)</div>
+                        </div>
+                    </details>
+
+                    <!-- TODO: once Healing4Heroes gives written permission, name them here. -->
+                    <details class="card frame" id="training-log">
+                        <summary>
+                            <span class="status">Deployed</span>
+                            <h3>Service Dog Training Log</h3>
+                            <p>An offline-capable web app that replaced paper training logs for a nonprofit that trains service dogs for veterans.</p>
+                            <ul class="tags"><li>React</li><li>Vite</li><li>PWA</li><li>Service Workers</li><li>Supabase</li><li>SheetJS</li></ul>
+                            <span class="toggle"><span class="more">Case study</span><span class="less">Close</span></span>
+                        </summary>
+                        <div class="detail">
+                            <div>
+                                <h4>The problem</h4>
+                                <p>Trainers recorded every session on paper logs, which were slow to fill out, easy to lose, and tedious to total up for reporting.</p>
+                                <h4>What I built</h4>
+                                <ul>
+                                    <li>An installable web app that works fully offline, so trainers can log sessions anywhere</li>
+                                    <li>Military-time entry with automatic elapsed-time calculation</li>
+                                    <li>Cross-device sync through Supabase using a simple sync code, with no user accounts to manage</li>
+                                    <li>One-click Excel export that reproduces the organization's two-tab log format, including merged cells, live formulas and cross-sheet totals</li>
+                                </ul>
+                                <h4>Key decisions</h4>
+                                <p>I chose a sync-code model over user accounts to keep the app simple for non-technical trainers. When the standard npm package for spreadsheet export had known vulnerabilities, I switched to the vendor's patched build.</p>
+                                <h4>What's next</h4>
+                                <p>A centralized PHP and MySQL backend with participant and admin roles, server-side export, and an append-only audit history.</p>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon (sample data)</div>
+                        </div>
+                    </details>
+
+                    <details class="card frame" id="dm-rag">
+                        <summary>
+                            <span class="status">Proof of concept</span>
+                            <h3>DM Lore Assistant</h3>
+                            <p>A retrieval-augmented generation app that lets tabletop game masters ask questions about their campaign and world lore.</p>
+                            <ul class="tags"><li>Python</li><li>RAG</li><li>LLMs</li><li>Supabase</li></ul>
+                            <span class="toggle"><span class="more">Case study</span><span class="less">Close</span></span>
+                        </summary>
+                        <div class="detail">
+                            <div>
+                                <h4>The problem</h4>
+                                <p>Game masters running long campaigns accumulate huge amounts of notes and world lore, and finding a detail in the middle of a session is slow.</p>
+                                <h4>What I built</h4>
+                                <ul>
+                                    <li>A retrieval-augmented generation (RAG) pipeline that indexes campaign notes and reference material</li>
+                                    <li>Natural-language questions answered from the indexed material, so answers stay grounded in the campaign rather than invented</li>
+                                    <li>A proof-of-concept interface for asking questions during play</li>
+                                </ul>
+                                <h4>Key decisions</h4>
+                                <p>I limited the knowledge base to official sources and the game master's own notes, avoiding unofficial wikis, so answers stay consistent with canon.</p>
+                            </div>
+                            <div class="shot frame">Demo coming soon</div>
+                        </div>
+                    </details>
+
+                    <!-- TODO: add the CurseForge / Wago link once the addon is published. -->
+                    <details class="card frame" id="aramil">
+                        <summary>
+                            <span class="status">Active</span>
+                            <h3>Aramil Companion</h3>
+                            <p>A cross-platform desktop companion app and game addon that tracks character progress and gives sourced recommendations.</p>
+                            <ul class="tags"><li>Tauri</li><li>Rust</li><li>React</li><li>Lua</li><li>Supabase</li><li>Tavily API</li></ul>
+                            <span class="toggle"><span class="more">Case study</span><span class="less">Close</span></span>
+                        </summary>
+                        <div class="detail">
+                            <div>
+                                <h4>The problem</h4>
+                                <p>Players of an online role-playing game juggle guides, spreadsheets and websites to plan their character's progression.</p>
+                                <h4>What I built</h4>
+                                <ul>
+                                    <li>An in-game Lua addon that records character progress</li>
+                                    <li>A cross-platform desktop app (macOS and Windows) built with Tauri, Rust and React</li>
+                                    <li>An AI advisor that answers from a list of approved sources first and clearly labels anything drawn from the wider web</li>
+                                    <li>Automated release builds through GitHub, with in-app auto-updates</li>
+                                </ul>
+                                <h4>Key decisions</h4>
+                                <p>The app gives recommendations but never automates gameplay. The advisor re-checks guides only when a game update changes them, which keeps paid API usage low.</p>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon</div>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="band">
+            <div class="container">
+                <p class="label">Coursework</p>
+                <div class="card-grid">
+                    <article class="card frame">
+                        <a class="card-link" href="https://kjones5915.ksshosting.com/">
+                            <h3>Web Programming</h3>
+                            <p class="lead">HTML, CSS, JavaScript, PHP and MySQL projects, including form processing, data conversion tools and a credit card payoff calculator.</p>
+                            <span class="toggle">View coursework</span>
+                        </a>
+                    </article>
+                    <article class="card frame">
+                        <div class="card-link">
+                            <h3>Mobile Development</h3>
+                            <p class="lead">Cross-platform mobile apps built with .NET MAUI and C#, including secure on-device storage.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Kevin A. Jones</p>
-            <p>
-                <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a> &middot;
+            <span>&copy; 2026 Kevin A. Jones</span>
+            <span>
+                <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a>
                 <a href="https://github.com/kevinjones36">GitHub</a>
-            </p>
+                <a href="resume.pdf">Résumé</a>
+            </span>
         </div>
     </footer>
 </body>

@@ -1,453 +1,634 @@
 @charset "utf-8";
 
 /* =========================================================
-   Kevin A. Jones: portfolio styles
-   Built on the ideas in my original course stylesheet
-   (personal.css): the page as a panel on a navy backdrop,
-   solid block navigation that inverts on hover, shadowed
-   headings, double rules, Roman numerals, and a heavy
-   navy footer bar.
+   Kevin A. Jones: portfolio styles (dark redesign)
+
+   Direction: modern, dense, cool, serious, screen-like.
+   Navy as the base, one restrained accent, decorative
+   gold-corner frames, deep shadows, serif headings,
+   monospace labels.
+
+   To try the crimson accent instead of gold, swap the two
+   --accent lines in :root for the commented crimson ones.
    ========================================================= */
 
 :root {
+    /* Base navy palette */
+    --bg: #06071c;
+    --bg-raised: #0b0d2b;
+    --surface: #10133a;
+    --surface-2: #161a4a;
     --navy: #00004c;
-    --accent: orangered;
-    --text: #1d1d2b;
-    --muted: #55556a;
-    --rule: #c9c9d6;
-    --paper: #ffffff;
-    --tint: #f3f3f8;
-    --serif: Georgia, "Times New Roman", serif;
-    --sans: Verdana, Geneva, sans-serif;
+
+    /* Text */
+    --text: #d6d8e6;
+    --muted: #9195b3;
+    --heading: #f1efe8;
+
+    /* Accent: gold */
+    --accent: #c9a85c;
+    --accent-soft: rgba(201, 168, 92, .16);
+    /* Accent: crimson (alternative)
+    --accent: #c4414f;
+    --accent-soft: rgba(196, 65, 79, .16); */
+
+    /* A quiet purple used only in background glows and shadows */
+    --glow: rgba(98, 66, 160, .28);
+
+    --line: rgba(255, 255, 255, .08);
+    --line-strong: rgba(255, 255, 255, .16);
+
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", Verdana, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+    --hand: "Edu VIC WA NT Hand", cursive;
+
+    --max: 1200px;
+    --shadow: 0 18px 40px -18px rgba(0, 0, 0, .8), 0 0 0 1px var(--line);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* ---------- The backdrop and the page panel ---------- */
-
-html {
-    background-color: var(--navy);
-    /* Optional: bring back the photo backdrop from the course site.
-       Add background.jpg to the repo (compress it to ~300 KB first),
-       then uncomment these lines.
-    background-image: url("background.jpg");
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center; */
-}
+html { scroll-behavior: smooth; background: var(--bg); }
 
 body {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
-    background: var(--paper);
+    margin: 0;
+    background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
 }
 
 img { max-width: 100%; display: block; }
 
-a { color: var(--navy); }
-a:hover { color: var(--accent); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--heading); }
 
-.container { padding: 0 48px; }
+::selection { background: var(--accent); color: var(--bg); }
+
+.container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+}
 
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus {
-    left: 1rem; top: 1rem;
-    background: var(--paper);
+    left: 1rem; top: 1rem; z-index: 100;
+    background: var(--accent); color: var(--bg);
     padding: .5rem 1rem;
-    z-index: 100;
-}
-
-/* ---------- Header ---------- */
-
-.site-header {
-    background: var(--navy);
-    text-align: center;
-    padding: 20px;
-}
-
-.site-header .logo {
-    display: inline-block;
-    max-width: 320px;
-}
-
-.site-header .logo img { width: 100%; height: auto; }
-
-/* ---------- Block navigation (from the course site) ---------- */
-
-.site-nav {
-    background: var(--navy);
-    border-top: 3px double rgba(255, 255, 255, .6);
-}
-
-.site-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-}
-
-.site-nav li { flex: 1; }
-
-.site-nav a {
-    display: block;
-    text-align: center;
-    line-height: 2.8em;
-    color: #fff;
-    text-decoration: none;
-    font-weight: bold;
-    letter-spacing: .02em;
-}
-
-.site-nav a:hover,
-.site-nav a:focus {
-    background: #fff;
-    color: var(--accent);
-}
-
-.site-nav a[aria-current="page"] {
-    background: #fff;
-    color: var(--navy);
 }
 
 /* ---------- Typography ---------- */
 
 h1, h2, h3 {
     font-family: var(--serif);
-    color: var(--navy);
-    font-weight: bold;
+    font-weight: 500;
+    color: var(--heading);
     line-height: 1.2;
+    letter-spacing: .005em;
 }
 
-/* The course site's shadowed headings, made crisp instead of blurry */
-h1, h2 { text-shadow: 2px 2px 0 rgba(0, 0, 76, .12); }
+h1 { font-size: 2.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.75rem; margin: 0 0 1.25rem; }
+h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
 
-h1 { font-size: 2.1rem; margin: 0 0 1rem; }
-
-h2 {
-    font-size: 1.5rem;
-    margin: 3rem 0 1.25rem;
-    padding-bottom: .4rem;
-    border-bottom: 3px double var(--navy);
-}
-
-h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
+h1, h2 { text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
 
 .lead {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-style: italic;
+    font-size: 1.12rem;
     color: var(--muted);
     max-width: 62ch;
 }
 
-main { padding: 2.5rem 0 3.5rem; }
+/* Monospace section labels, e.g. "01 / Featured" */
+.label {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 .9rem;
+}
 
-/* ---------- Opening statement (home page) ---------- */
+.label::after {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: var(--accent);
+    opacity: .6;
+}
+
+/* ---------- Header: slim, sticky ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(6, 7, 28, .86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+.site-header .logo img {
+    height: 58px;
+    width: auto;
+}
+
+.site-nav ul {
+    list-style: none;
+    display: flex;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav a {
+    display: block;
+    padding: .5rem .9rem;
+    font-family: var(--mono);
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus { color: var(--accent); }
+
+.site-nav a[aria-current="page"] {
+    color: var(--heading);
+    border-bottom-color: var(--accent);
+}
+
+/* ---------- Sections: edge-to-edge bands ---------- */
+
+.band { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+.band-raised { background: var(--bg-raised); }
+
+/* ---------- Hero (home) ---------- */
 
 .hero {
-    padding: 3.5rem 0 3rem;
+    position: relative;
+    padding: 5.5rem 0 4.5rem;
+    border-bottom: 1px solid var(--line);
+    background:
+        radial-gradient(ellipse 60% 70% at 85% 20%, var(--glow), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(0, 0, 76, .9), transparent 70%),
+        var(--bg);
+    overflow: hidden;
+}
+
+/* faint grid lines: a screen-like texture */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.6), transparent 85%);
+    pointer-events: none;
 }
 
 .hero .container {
-    border-left: 6px solid var(--navy);
-    margin-left: 48px;
-    padding-left: 28px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3rem;
+    align-items: center;
 }
 
-.hero .tagline {
+.hero h1 { font-size: 3.2rem; margin-bottom: .5rem; }
+
+.hero .role {
+    font-family: var(--mono);
+    color: var(--accent);
     font-size: .95rem;
-    color: var(--muted);
-    margin: 0 0 .5rem;
-    font-variant: small-caps;
-    letter-spacing: .06em;
+    margin: 0 0 1.5rem;
 }
 
-.hero h1 {
-    font-size: 2.4rem;
-    max-width: 22ch;
-}
-
-main h2:first-child { margin-top: 0; }
-
-/* ---------- Buttons: square navy blocks like the nav ---------- */
+/* ---------- Buttons ---------- */
 
 .btn {
     display: inline-block;
-    padding: .6rem 1.3rem;
-    margin: .75rem .5rem 0 0;
-    font-weight: bold;
+    padding: .7rem 1.3rem;
+    margin: 1rem .6rem 0 0;
+    font-family: var(--mono);
+    font-size: .82rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
     text-decoration: none;
-    border: 2px solid var(--navy);
-    background: var(--navy);
-    color: #fff;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    transition: background .2s, color .2s;
 }
 
-.btn:hover,
-.btn:focus {
-    background: #fff;
-    color: var(--accent);
-}
+.btn:hover, .btn:focus { background: transparent; color: var(--accent); }
 
-.btn-outline {
-    background: #fff;
-    color: var(--navy);
-}
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover, .btn-ghost:focus { background: var(--accent); color: var(--bg); }
 
-/* ---------- Project index (home page and coursework) ---------- */
+/* ---------- Decorative frame: gold corner brackets ---------- */
 
-.card-grid {
-    counter-reset: project;
-    border-top: 1px solid var(--rule);
-}
+.frame { position: relative; }
 
-.card {
-    position: relative;
-    padding: 1.5rem 0 1.5rem 4.5rem;
-    border-bottom: 1px solid var(--rule);
-}
-
-/* Roman numerals, as in the course site's education list */
-.card-grid.featured .card::before {
-    counter-increment: project;
-    content: counter(project, upper-roman) ".";
+.frame::before,
+.frame::after {
+    content: "";
     position: absolute;
-    left: 0;
-    top: 1.35rem;
-    width: 3.5rem;
-    text-align: right;
-    font-family: var(--serif);
-    font-size: 1.6rem;
-    color: var(--navy);
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--accent);
+    pointer-events: none;
 }
 
-.card-grid:not(.featured) .card { padding-left: 0; }
+.frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
 
-.card h3 { font-size: 1.3rem; }
+/* ---------- "Currently working on" note ---------- */
 
-.card .status {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--muted);
+.now {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.6rem;
+}
+
+.now .hand {
+    font-family: var(--hand);
+    font-size: 1.35rem;
+    color: var(--accent);
+    margin: 0 0 .5rem;
+}
+
+.now ul {
+    margin: 0;
+    padding-left: 1.1rem;
     font-size: .95rem;
-    margin-bottom: .2rem;
 }
 
-.card p { margin: .3rem 0 .6rem; max-width: 70ch; }
+.now li { margin-bottom: .35rem; }
 
-.card .more {
-    font-weight: bold;
-    font-size: .9rem;
-}
-
-/* Tech lists as plain text with separators */
-.tags {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 .6rem;
-    font-size: .9rem;
+.now .updated {
+    margin: 1rem 0 0;
+    font-family: var(--mono);
+    font-size: .72rem;
     color: var(--muted);
-    font-variant: small-caps;
-    letter-spacing: .04em;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
-.tags li { display: inline; }
-.tags li + li::before {
-    content: " / ";
-    color: #9a9ab0;
+/* ---------- Rotating featured carousel ---------- */
+
+.carousel { position: relative; }
+
+.slides {
+    position: relative;
+    min-height: 380px;
 }
 
-/* ---------- Case studies (projects page) ---------- */
-
-.project {
-    margin: 0 0 3.5rem;
-    scroll-margin-top: 1rem;
-}
-
-.project h2 { margin-top: 3rem; }
-
-.project .meta {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--muted);
-    margin: -.75rem 0 .5rem;
-}
-
-.project-body {
+.slide {
+    position: absolute;
+    inset: 0;
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 1.3fr 1fr;
     gap: 2.5rem;
-    margin-top: 1rem;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s ease, visibility .6s;
 }
 
-.project h3 {
-    margin-top: 1.5rem;
-    font-size: 1.05rem;
+.slide.is-active { opacity: 1; visibility: visible; position: relative; }
+
+.slide .shot { min-height: 340px; }
+
+.slide .status { margin-bottom: .6rem; }
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
 }
 
-.project ul { padding-left: 1.2rem; }
-.project li { margin-bottom: .3rem; }
+.carousel-controls button {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: .85rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    cursor: pointer;
+}
+
+.carousel-controls button:hover { border-color: var(--accent); color: var(--accent); }
+
+.dots { display: flex; gap: .5rem; }
+
+.dots button {
+    width: 28px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    background: var(--line-strong);
+}
+
+.dots button[aria-current="true"] { background: var(--accent); }
+
+/* ---------- Screenshot frames ---------- */
 
 .shot {
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.03), transparent 60%),
+        var(--surface);
+    box-shadow: var(--shadow);
     min-height: 220px;
-    border: 6px double var(--rule);
-    background: var(--tint);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: var(--muted);
-    font-family: var(--serif);
-    font-style: italic;
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
     padding: 1rem;
 }
 
-/* ---------- About page ---------- */
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Status and tags ---------- */
+
+.status {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-soft);
+    background: var(--accent-soft);
+    padding: .15rem .55rem;
+}
+
+.tags {
+    list-style: none;
+    margin: .9rem 0 0;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--muted);
+}
+
+.tags li { display: inline; }
+.tags li + li::before { content: " · "; color: var(--accent); }
+
+/* ---------- Capability columns (home) ---------- */
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.columns > div {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.columns h3 { font-size: 1.1rem; }
+.columns p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+/* ---------- Project cards with expandable details ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.card {
+    background: linear-gradient(170deg, var(--surface-2), var(--surface) 60%);
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+    scroll-margin-top: 90px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9), 0 0 0 1px var(--accent-soft);
+}
+
+.card[open] { grid-column: 1 / -1; transform: none; }
+
+.card summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.6rem 1.75rem;
+}
+
+.card summary::-webkit-details-marker { display: none; }
+
+.card summary h3 { margin-top: .7rem; font-size: 1.35rem; }
+
+.card summary p { margin: 0; color: var(--muted); }
+
+.card .toggle {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.card .toggle::after { content: " +"; }
+.card[open] .toggle::after { content: " \2212"; }
+.card .toggle .less { display: none; }
+.card[open] .toggle .more { display: none; }
+.card[open] .toggle .less { display: inline; }
+
+.card .detail {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    padding: 0 1.75rem 1.75rem;
+    border-top: 1px solid var(--line);
+    margin: 0 1.75rem;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 1.5rem;
+}
+
+.card .detail h4 {
+    font-family: var(--mono);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 1.2rem 0 .4rem;
+}
+
+.card .detail h4:first-child { margin-top: 0; }
+.card .detail p { margin: 0; }
+.card .detail ul { margin: 0; padding-left: 1.1rem; }
+.card .detail li { margin-bottom: .3rem; }
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 1.6rem 1.75rem;
+}
+
+.card-link:hover { color: inherit; }
+
+/* ---------- About ---------- */
 
 .about-grid {
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 320px 1fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.headshot-wrap { padding: 10px; background: var(--surface); box-shadow: var(--shadow); }
+
+.headshot { width: 100%; height: auto; filter: saturate(.92); }
+
+/* Education and skills as dense two-column rows */
+.rows { border-top: 1px solid var(--line); }
+
+.rows > div {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.rows dt, .rows .k {
+    font-family: var(--mono);
+    font-size: .82rem;
+    color: var(--accent);
+    letter-spacing: .04em;
+}
+
+.rows strong { color: var(--heading); font-weight: 500; }
+.rows .muted { color: var(--muted); font-size: .92rem; }
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
     gap: 3rem;
     align-items: start;
 }
 
-.headshot {
-    width: 100%;
-    height: auto;
-    border: 6px double var(--navy);
-    padding: 4px;
-    background: #fff;
-}
+.contact-panel { background: var(--surface); box-shadow: var(--shadow); padding: 1.75rem; }
 
-/* Education: a Roman-numeral list like the original */
-.timeline {
-    counter-reset: school;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--rule);
-}
-
-.timeline li {
-    counter-increment: school;
-    position: relative;
-    padding: .6rem 0 .6rem 3.5rem;
-    border-bottom: 1px solid var(--rule);
-}
-
-.timeline li::before {
-    content: counter(school, upper-roman) ".";
-    position: absolute;
-    left: 0;
-    width: 2.6rem;
-    text-align: right;
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    color: var(--navy);
-}
-
-.timeline .when {
-    display: block;
-    color: var(--muted);
-    font-size: .9rem;
-}
-
-.timeline li.current strong::after {
-    content: " (current)";
-    font-weight: normal;
-    font-style: italic;
-    font-family: var(--serif);
-    color: var(--accent);
-}
-
-/* Skills as a two-column definition-style table */
-.skills { border-top: 1px solid var(--rule); }
-
-.skills div {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1rem;
-    padding: .7rem 0;
-    border-bottom: 1px solid var(--rule);
-}
-
-.skills h3 { font-size: 1rem; margin: 0; }
-.skills p { margin: 0; }
-
-/* ---------- Contact page ---------- */
-
-.contact-box { max-width: 680px; }
-
-.contact-list {
-    list-style: none;
-    padding: 0;
-    margin: 2rem 0 0;
-    border-top: 3px double var(--navy);
-}
-
-.contact-list li {
-    padding: .8rem 0;
-    border-bottom: 1px solid var(--rule);
-}
-
-.contact-list span {
-    display: inline-block;
-    width: 7rem;
-    font-family: var(--serif);
-    font-weight: bold;
-    color: var(--navy);
-}
-
-/* ---------- Footer: the heavy navy bar from the course site ---------- */
+/* ---------- Footer ---------- */
 
 .site-footer {
-    background: var(--navy);
-    color: #fff;
-    text-align: center;
-    font-weight: bold;
-    font-size: .9em;
-    line-height: 2.4em;
-    padding: 14px 0;
-    border-top: 3px double rgba(255, 255, 255, .6);
+    background: #04051a;
+    padding: 2.5rem 0;
+    font-size: .9rem;
+    color: var(--muted);
 }
 
-.site-footer p { margin: 0; }
-.site-footer a { color: #fff; }
+.site-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+}
+
+.site-footer a { color: var(--text); text-decoration: none; margin-left: 1.25rem; }
 .site-footer a:hover { color: var(--accent); }
 
-/* ---------- Tablets and phones ---------- */
-
-@media only screen and (max-width: 768px) {
-    body { width: 100%; }
-
-    .container { padding: 0 20px; }
-
-    .site-nav ul { flex-wrap: wrap; }
-    .site-nav li { flex: 1 1 50%; }
-    .site-nav a { border-bottom: 1px solid rgba(255, 255, 255, .2); }
-
-    h1, .hero h1 { font-size: 1.75rem; }
-
-    .hero { padding: 2.5rem 0 2rem; }
-    .hero .container { margin-left: 20px; padding-left: 18px; }
-
-    .card { padding-left: 3rem; }
-    .card-grid.featured .card::before { width: 2.3rem; font-size: 1.3rem; }
-
-    .project-body,
-    .about-grid { grid-template-columns: 1fr; }
-
-    .headshot { max-width: 260px; }
-
-    .skills div { grid-template-columns: 1fr; gap: .1rem; }
-
-    .contact-list span { display: block; width: auto; }
+.site-footer .mono {
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
-/* ---------- Small fixes ---------- */
-.project .tags { padding-left: 0; }
-.shot { align-self: start; min-height: 0; aspect-ratio: 4 / 3; }
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+    .hero .container,
+    .slide,
+    .card .detail,
+    .about-grid,
+    .contact-grid,
+    .two-col { grid-template-columns: 1fr; }
+
+    .columns { grid-template-columns: 1fr; }
+    .slide .shot { min-height: 220px; }
+    .about-grid .headshot-wrap { max-width: 300px; }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+    .container { padding: 0 20px; }
+
+    .site-header .container { height: auto; flex-direction: column; padding-top: .5rem; }
+    .site-header .logo img { height: 38px; }
+    .site-nav ul { gap: 0; }
+    .site-nav a { padding: .55rem .6rem; font-size: .72rem; }
+
+    h1 { font-size: 2rem; }
+    .hero { padding: 3.5rem 0 3rem; }
+    .hero h1 { font-size: 2.3rem; }
+
+    .band { padding: 3.25rem 0; }
+
+    .card-grid { grid-template-columns: 1fr; }
+    .rows > div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+/* ---------- Small adjustments ---------- */
+.card-link .toggle::after { content: " \2192"; }
+.contact-panel .rows > div { grid-template-columns: 110px 1fr; }
+.card-link p.lead { font-size: 1rem; }
+@media (max-width: 640px) {
+    .site-footer a { margin: 0 1.25rem 0 0; }
+}

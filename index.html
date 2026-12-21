@@ -3,94 +3,157 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kevin A. Jones | Developer</title>
-    <meta name="description" content="Kevin A. Jones: software developer and computer science student building web, desktop and AI applications for real organizations.">
+    <title>Kevin A. Jones | Software Developer</title>
+    <meta name="description" content="Kevin A. Jones: software developer building full-stack web apps, desktop software and applied AI tools for real organizations.">
+    <meta name="theme-color" content="#06071c">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <a class="logo" href="index.html"><img src="logo.png" alt="Kevin Jones"></a>
-    </header>
-    <nav class="site-nav" aria-label="Main">
-        <ul>
-            <li><a href="index.html" aria-current="page">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
-
-    <section class="hero">
         <div class="container">
-            <p class="tagline">Software Developer &middot; Computer Science</p>
-            <h1>I build practical software for real people and organizations.</h1>
-            <p class="lead">
-                From offline-first web apps for a nonprofit to AI-powered tools and desktop
-                applications, I focus on software that solves a specific problem well.
-            </p>
-            <a class="btn btn-primary" href="projects.html">See my projects</a>
-            <a class="btn btn-outline" href="contact.html">Get in touch</a>
+            <a class="logo" href="index.html"><img src="logo.png" alt="Kevin Jones" width="403" height="200"></a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
         </div>
-    </section>
+    </header>
 
     <main id="main">
-        <div class="container">
-            <h2>Featured projects</h2>
-            <div class="card-grid">
 
-                <article class="card">
-                    <div class="status">In use</div>
-                    <h3>Service Dog Training Log</h3>
-                    <p>An offline-capable web app that replaced paper training logs for a nonprofit that trains service dogs for veterans.</p>
-                    <ul class="tags">
-                        <li>React</li><li>Vite</li><li>PWA</li><li>Supabase</li>
+        <!-- ========== Intro: leads with me ========== -->
+        <section class="hero">
+            <div class="container">
+                <div>
+                    <p class="label">Software Developer</p>
+                    <h1>Kevin A. Jones</h1>
+                    <p class="role">Full-stack web &nbsp;/&nbsp; Desktop apps &nbsp;/&nbsp; Applied AI</p>
+                    <p class="lead">
+                        I build practical software for real organizations: membership and finance
+                        platforms, offline-first web apps, cross-platform desktop tools, and AI
+                        assistants grounded in their own data.
+                    </p>
+                    <a class="btn" href="projects.html">View projects</a>
+                    <a class="btn btn-ghost" href="contact.html">Get in touch</a>
+                </div>
+
+                <!-- Update this box monthly. Keep it to 2 to 4 short lines. -->
+                <aside class="now frame" aria-label="Currently working on">
+                    <p class="hand">Currently working on&hellip;</p>
+                    <ul>
+                        <li>The next phase of a membership and finance platform</li>
+                        <li>Planning a PHP and MySQL backend for the training log</li>
+                        <li>Applying to an M.S. in Artificial Intelligence</li>
                     </ul>
-                    <a class="more" href="projects.html#training-log">Read the case study &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <div class="status">In development</div>
-                    <h3>Membership &amp; Finance System</h3>
-                    <p>A full-stack membership, dues and reporting platform for a fraternal organization with 100+ local bodies.</p>
-                    <ul class="tags">
-                        <li>React</li><li>Node.js</li><li>PostgreSQL</li><li>Supabase</li>
-                    </ul>
-                    <a class="more" href="projects.html#membership">Read the case study &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <div class="status">Proof of concept</div>
-                    <h3>DM Lore Assistant (RAG)</h3>
-                    <p>A retrieval-augmented generation app that lets tabletop game masters ask questions about their campaign and world lore.</p>
-                    <ul class="tags">
-                        <li>Python</li><li>RAG</li><li>LLMs</li><li>Supabase</li>
-                    </ul>
-                    <a class="more" href="projects.html#dm-rag">Read the case study &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <div class="status">Active</div>
-                    <h3>Aramil Companion</h3>
-                    <p>A cross-platform desktop companion app and game addon that tracks character progress and gives sourced recommendations.</p>
-                    <ul class="tags">
-                        <li>Tauri</li><li>Rust</li><li>React</li><li>Lua</li>
-                    </ul>
-                    <a class="more" href="projects.html#aramil">Read the case study &rarr;</a>
-                </article>
-
+                    <p class="updated">Updated December 2026</p>
+                </aside>
             </div>
-        </div>
+        </section>
+
+        <!-- ========== Featured: rotating showcase ========== -->
+        <!-- To add a screenshot, replace a <div class="shot">…</div> with:
+             <div class="shot"><img src="images/your-file.png" alt="Describe the screen"></div> -->
+        <section class="band band-raised">
+            <div class="container">
+                <p class="label">01 / Featured</p>
+                <div class="carousel" aria-roledescription="carousel" aria-label="Featured projects">
+                    <div class="slides">
+
+                        <article class="slide" aria-roledescription="slide">
+                            <div>
+                                <span class="status">In development</span>
+                                <h2>Membership &amp; Finance System</h2>
+                                <p class="lead">A full-stack platform for a fraternal organization with more than 100 local bodies: rosters, automatic dues, six-role access control, per-body financials and generated annual reports.</p>
+                                <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li></ul>
+                                <a class="btn btn-ghost" href="projects.html#membership">Read the case study</a>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon</div>
+                        </article>
+
+                        <article class="slide" aria-roledescription="slide">
+                            <div>
+                                <span class="status">Deployed</span>
+                                <h2>Service Dog Training Log</h2>
+                                <p class="lead">An installable, offline-first web app that replaced paper training logs for a nonprofit that trains service dogs for veterans, with cross-device sync and Excel export.</p>
+                                <ul class="tags"><li>React</li><li>Vite</li><li>PWA</li><li>Supabase</li><li>SheetJS</li></ul>
+                                <a class="btn btn-ghost" href="projects.html#training-log">Read the case study</a>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon</div>
+                        </article>
+
+                        <article class="slide" aria-roledescription="slide">
+                            <div>
+                                <span class="status">Proof of concept</span>
+                                <h2>DM Lore Assistant</h2>
+                                <p class="lead">A retrieval-augmented generation app that answers a game master's questions from their own campaign notes and reference material.</p>
+                                <ul class="tags"><li>Python</li><li>RAG</li><li>LLMs</li><li>Supabase</li></ul>
+                                <a class="btn btn-ghost" href="projects.html#dm-rag">Read the case study</a>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon</div>
+                        </article>
+
+                        <article class="slide" aria-roledescription="slide">
+                            <div>
+                                <span class="status">Active</span>
+                                <h2>Aramil Companion</h2>
+                                <p class="lead">A cross-platform desktop app and in-game addon that tracks character progress and gives recommendations from approved, cited sources.</p>
+                                <ul class="tags"><li>Tauri</li><li>Rust</li><li>React</li><li>Lua</li></ul>
+                                <a class="btn btn-ghost" href="projects.html#aramil">Read the case study</a>
+                            </div>
+                            <div class="shot frame">Screenshot coming soon</div>
+                        </article>
+
+                    </div>
+                    <div class="carousel-controls">
+                        <button type="button" data-prev aria-label="Previous slide">&larr;</button>
+                        <div class="dots"></div>
+                        <button type="button" data-next aria-label="Next slide">&rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== What I do ========== -->
+        <section class="band">
+            <div class="container">
+                <p class="label">02 / What I do</p>
+                <div class="columns">
+                    <div class="frame">
+                        <h3>Full-stack web</h3>
+                        <p>Database design, APIs and interfaces for systems that handle real records and real money: roles, audit trails, reporting and exports.</p>
+                    </div>
+                    <div class="frame">
+                        <h3>Desktop &amp; mobile</h3>
+                        <p>Cross-platform apps with Tauri and .NET MAUI, offline-first Progressive Web Apps, and automated release pipelines.</p>
+                    </div>
+                    <div class="frame">
+                        <h3>Applied AI</h3>
+                        <p>Retrieval-augmented generation and local language models that answer from a defined set of sources rather than guessing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Kevin A. Jones</p>
-            <p>
-                <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a> &middot;
+            <span>&copy; 2026 Kevin A. Jones</span>
+            <span>
+                <a href="mailto:kevin@kevinajones.dev">kevin@kevinajones.dev</a>
                 <a href="https://github.com/kevinjones36">GitHub</a>
-            </p>
+                <a href="resume.pdf">Résumé</a>
+            </span>
         </div>
     </footer>
 </body>
